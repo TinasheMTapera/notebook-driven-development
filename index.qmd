@@ -1,0 +1,310 @@
+---
+title: "Notebook-Driven Development"
+subtitle: "Why Software That Holds Your Hand Is Great"
+format: 
+  revealjs:
+    slideNumber: true
+    reference-location: document
+---
+
+## 👋 A Personal Starting Point
+
+- I’m **not a software engineer** by training.^[I will try to always preface subjective opinions with "my argument is..." or similar to signify that I am not an expert.]
+- I’ve taken courses in C++, Haskell, and foundations of programming.
+- These courses were engaging—but often overwhelming.
+- Concepts like **NP-completeness** and **runtime complexity** (e.g. O(n log n)) still feel opaque.
+
+➡️ Programming can be hard—not just in syntax, but in concepts.
+
+---
+
+## 🧠 Then vs. Now
+
+- In 1980, "bad programming" meant mis-punching a card.
+- Today, you can:
+  - Train a neural network in 10 minutes on Google Colab.
+  - Follow a tutorial and deploy apps easily.
+
+Why? **Lowering the barrier to implementation is a good thing.**
+
+➡️ This opens the door for broader participation in tech & science.
+
+---
+
+## 🧱 Modern Software Paradigms
+
+Software engineering isn’t one-size-fits-all. It includes:
+
+- Test-Driven Development (TDD)
+- Behavior-Driven Development (BDD)
+- Domain-Driven Design (DDD)
+- Model-Driven Development (MDD)
+
+---
+
+- Configuration-Driven Development
+- Component-Based Development
+- Scientific Workflow Paradigms
+- Contract-/Property-Based Design
+- Literate Programming
+
+➡️ Different tools for different jobs. Some work better for scientists.
+
+---
+
+## 📉 R: Not Respected by Software Engineers
+
+::: { .columns }
+::: {.column width="50%"}
+- R descends from the S language—built for **statistics**, not software.
+- It has *weird functional and object-oriented features*.
+- Doesn’t adhere to traditional SE principles.
+
+:::
+
+::: {.column width="50%"}
+But:
+
+✅ **Tailored for scientists.**
+✅ Allowed users to fit models with minimal boilerplate.
+
+➡️ Teaching R required **reducing the programming overhead**, so it was already at a disadvantage.
+:::
+:::
+
+---
+
+## 🧪 Simplifying Code Expression
+
+Educators asked:
+
+> How do we simplify the *expression* of programming, not eliminate programming altogether?
+
+The answer:
+
+- **REPLs** (Read–Eval–Print–Loop) in a nearby command line
+- **Literate Programming**: Writing = Thinking
+
+➡️ Coined by **Donald Knuth**, combining explanation and computation.
+
+---
+
+## 📝 Literate Programming → Notebooks
+
+- R’s **Sweave** → **R Markdown** → Jupyter → Quarto
+- Enables:
+  - Inline plots
+  - Embedded narrative
+  - Code + Output in one place
+
+✅ Amazing for: Teaching, Prototyping, and Exploratory analysis
+
+---
+
+## 😖 But… Software Engineers Hate Them
+
+Why?
+
+- "Wait, what do I have to install to run this?"
+- "How come it says you ran this cell before you defined that variable?"
+- "What the heck is this git diff?!"
+- "Can't I import this notebook as a module?"
+- "How do I test this?"
+
+---
+
+## 😡 Common Arguments *Against* Notebooks^[Just Youtube it...]
+
+1. Non-linear execution breaks reproducibility.
+2. Hidden state leads to misleading results.
+3. Difficult to refactor into reusable components.
+4. Version control is a mess (esp. merge conflicts).
+5. Lack of separation of concerns (UI, logic, tests all intermingled).
+6. Difficult to test automatically or integrate into CI pipelines.
+7. I'm just going to forget about it anyway...
+
+---
+
+## ✅ When Notebooks Shine
+
+:::{.columns}
+
+::: {.column width="50%"}
+
+- Exploration
+- Teaching
+- Collaboration
+- Rapid iteration
+
+:::
+
+::: {.column width="50%"}
+**BUT Production software requirements:**
+
+- Use scripts
+- Test with CI/CD
+- Manage deps with `renv` or `conda`
+
+:::
+
+➡️ **Both have a place.** Notebooks are not throwaways—they are a form of thinking. But is there a middle ground?
+
+:::
+
+---
+
+## 🔄 From Exploration to Reproducibility: The Intention Behind `fusen` and `nbdev`
+
+- Start messy: Use a notebook to explore, experiment, and narrate.
+- Structure gradually: Tag or decorate reusable pieces (functions, modules).
+- Extract clean code: Tools generate clean, tested, modular scripts.
+- Publish docs: Narrative + code become human- and machine-readable.
+
+# ➡️ Your notebook becomes a bridge between creative problem solving and sustainable software.
+
+---
+
+## 🧠 Notebook-Driven Development Is Thinking-Driven Development
+
+- Embraces the **exploratory, iterative** nature of scientific computing.
+- Encourages **narrative** around code—why, not just what.
+- Makes programming **accessible**, not diluted.
+
+➡️ It’s software that **holds your hand**—and that’s not a bad thing.
+
+---
+
+## ✋ How Notebooks Hold Your Hand (1/2)
+
+- **Printing and feedback is immediate**:
+  - No need to save + rerun a whole script.
+  - You code → send to REPL → see result instantly.
+- **Shorter feedback loops** prevent analysis paralysis.
+- Less need to memorize entire APIs to begin learning.
+
+➡️ Especially useful for learners and non-traditional coders.
+
+---
+
+## ✋ How Notebooks Hold Your Hand (2/2)
+
+- **Interactive introspection**:
+  - Want to see what’s in a list or dataframe? Just type it.
+  - Modify a string? See the result immediately.
+- Lowers barrier to entry and **encourages experimentation**.
+- **Code + Narrative** = Self-documenting workflows.
+
+➡️ Makes *thinking visible*—essential for science.
+
+---
+
+## ⚖️ Not Every Pattern Is a Fit
+
+- Traditional SE patterns (factories, singletons) are powerful but often overkill for:
+  - Data wrangling
+  - Fitting models
+  - Producing plots
+  - Developing pipelines
+- Enforcing "correct" project structure (e.g. `src/`, `__main__`) can become a barrier.
+
+➡️ Notebooks offer **fast paths to insight**; SE provides robust reusable software.^[If we use notebooks to take shortcuts, are we sacrificing the quality of our software? If we enforce rigid software engineering practices, are we sacrificing the delivery insights?]
+
+---
+
+## 🪄 Notebook-Driven Development: A Middle Ground
+
+We don’t have to choose between:
+
+- Lone PhD student emailing broken scripts to their PI
+- 300k/yr senior engineer writing perfectly modular code
+
+There’s a **middle path**:
+
+- Use notebooks to explore, narrate, and validate ideas
+- Extract reusable code **automatically** into packages
+
+---
+
+## 📦 Tools That Enable NDD
+
+- **R: `fusen`**
+  - Start with `.Rmd` or `.qmd`
+  - Mark blocks of code for export
+  - Extract into validated R package structure
+  - Publish both package + documentation
+
+- **Python: `nbdev`**
+  - Start with `.ipynb` or `.qmd`
+  - Use special comments to tag code for export
+  - Extract to Python modules + generate docs
+
+➡️ Your thinking and your software are both preserved.
+
+---
+
+## 📘 `fusen` (R)
+
+- 📄 Write narrative, exploration, and prototype code in a single .Rmd file
+- 🧱 Use special tags to mark chunks for export
+- 🛠️ Auto-generates:
+  - R/ scripts
+  - Tests in tests/testthat/
+  - Package documentation
+- 🔁 Supports round-tripping: update .Rmd → update package, and vice versa
+
+---
+
+## 🐍 `nbdev` (Python)
+
+- 🧪 Develop directly inside Jupyter notebooks
+- 🔖 Use comment-based tags to mark code cells for export
+- 📦 Auto-generates:
+  - `.py` source modules
+  - Tests (in notebooks or scripts)
+  - Beautiful documentation websites (via Quarto)
+- 🔁 Bi-directional workflow:
+  - Update notebooks → update modules
+  - Update modules → sync back to notebooks
+
+---
+
+## 😡 Common Arguments *Against* Notebooks
+
+1. Non-linear execution breaks reproducibility.^[If you use a script (as opposed to cells), what's the big deal?]
+2. Hidden state leads to misleading results.^[Can't you use `restart & run all` to ensure clean state? Both `nbdev` and `fusen` requires the full notebook to run in clean state for export anyway?]
+3. Difficult to refactor into reusable components.^[The code you prototyped _literally_ becomes reusable components]
+4. Version control is a mess (esp. merge conflicts).^[Quarto notebooks are plain text, and the Python community is developing Marimo to help with notebook diffs]
+5. Lack of separation of concerns (UI, logic, tests all intermingled).^[Coupling of concerns is kinda the point?!]
+6. Difficult to test automatically or integrate into CI pipelines.^[Both `fusen` and `nbdev` generate tests automatically from your notebook code]
+7. I'm just going to forget about it anyway...^[This is BAD. Don't do this. Writing is thinking and you should record your thinking!]
+
+---
+
+## 🧑‍🔬 Final Thoughts
+
+- I’m not trying to become a software architect; I’m trying to write **code that moves science without breaking it**.
+- Notebook-Driven Development enables:
+  - Fast iteration
+  - Reproducible thinking
+  - Easy transition to quality software
+
+---
+
+::: {.columns}
+::: {.column width="50%"}
+➡️ Let’s stop punishing scientists (and ourselves) for not writing enterprise-grade code.
+:::
+
+::: {.column width="50%" .fragment}
+➡️ Let's allow ourselves to think, code, document, and package—without leaving the notebook that enables those practices.
+:::
+:::
+
+:::{.fragment}
+➡️ Let’s embrace tools that support thinking, learning, and doing.
+:::
+
+:::{.fragment}
+😃 Example time...
+:::
+

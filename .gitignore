@@ -1,0 +1,147 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd/
+.TemporaryItems
+
+# VS Code
+.vscode/
+.vscode-test/
+.history/
+
+# Quarto / rendered output and caches
+_site/
+_book/
+_docs/
+_quarto/
+_quarto_cache/
+_cache/
+_render_cache/
+_site_libs/
+
+# Quarto-generated artifacts (presentations, docs)
+*.html
+*.pdf
+*.docx
+*.pptx
+
+# R / renv
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj.user
+renv/library/
+renv/cache/
+
+# RStudio
+.Rproj.user/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+env/
+venv/
+.venv/
+pip-wheel-metadata/
+dist/
+build/
+
+# Node / JS
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# General temp / editor backups
+*.log
+*.aux
+*.out
+*~
+*.swp
+*.swo
+```// filepath: /Users/tit420/projects/notebook-driven-development/.gitignore
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd/
+.TemporaryItems
+
+# VS Code
+.vscode/
+.vscode-test/
+.history/
+
+# Quarto / rendered output and caches
+_site/
+_book/
+_docs/
+_quarto/
+_quarto_cache/
+_cache/
+_render_cache/
+_site_libs/
+
+# Quarto-generated artifacts (presentations, docs)
+*.html
+*.pdf
+*.docx
+*.pptx
+
+# R / renv
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj.user
+renv/library/
+renv/cache/
+
+# RStudio
+.Rproj.user/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.pdb
+env/
+venv/
+.venv/
+pip-wheel-metadata/
+dist/
+build/
+
+# Node / JS
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# General temp / editor backups
+*.log
+*.aux
+*.out
+*~
+*.swp
+*.swo
