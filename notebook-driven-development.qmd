@@ -1,0 +1,211 @@
+---
+title: |
+  Quarto, the Executable?
+subtitle: "An exploratory talk on notebooks, Quarto, and executable narrative"
+author: Tinashe M. Tapera
+format: 
+  live-revealjs:
+    logo: mentimeter_qr_code.png
+date: last-modified
+---
+
+{{< include ./_extensions/r-wasm/live/_knitr.qmd >}}
+
+## Join the Mentimeter poll
+
+What are your honest criticisms of notebooks?
+
+![](mentimeter_qr_code.png)
+
+::: {.notes}
+If you have a phone handy, go ahead and scan this now.
+
+You do not need to answer immediately. I just want the poll ready so we can come back to it at the end.
+
+The point of this talk is not to defend notebooks at all costs. It is to think out loud about what they are good at, where they break down, and whether Quarto belongs in that same conversation.
+:::
+
+## A tiny experiment {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+```{webr}
+# add.R
+x <- 2
+y <- 3
+x + y
+```
+:::
+
+::: {.column width="50%"}
+```{pyodide}
+# add.py
+x = 2
+y = 3
+print(x + y)
+```
+:::
+
+::::
+
+::: {.notes}
+I want to start with a tiny experiment.
+
+On the screen are two very small programs, one in R and one in Python. Ask the room what happens when I run them.
+
+The answer is boring on purpose. They add two numbers and return five. That part is not the point.
+:::
+
+## One more file {.smaller}
+
+
+::: {.columns}
+
+::: {.column}
+
+<div class="fragment">
+<p>Now one more file:</p>
+<p>
+<code>---</code><br>
+<code>title: "An informative title"</code><br>
+<code>format: html</code><br>
+<code>---</code><br>
+<br>
+This file has prose. 
+
+It also has code.
+
+<code>&#96;&#96;&#96;{r}</code><br>
+<code>x &lt;- 2</code><br>
+<code>y &lt;- 3</code><br>
+<code>x + y</code><br>
+<code>&#96;&#96;&#96;</code>
+</p>
+</div>
+
+:::
+
+::: {.column}
+
+![](https://media1.tenor.com/m/t1wRGifk9IcAAAAd/spongebob-squarepants-spongebob.gif)
+
+:::
+
+:::
+
+
+::: {.notes}
+Now show the Quarto document.
+
+Pause again and ask the same question: what happens when I run this?
+
+The computation is still five. The difference is not that the code stopped executing. The difference is that the file can also explain itself while it works.
+:::
+
+## What feels different?
+
+- The script files are easy to call "things we run."
+- The Quarto file usually gets sorted into a different **mental category**: notebook, report, paper, slides, documentation.
+- But the **computation did not stop being computation** just because the file could also explain itself.
+
+::: {.notes}
+This is the pivot.
+
+We usually separate programs from reports very quickly in our heads. I want to slow that down.
+
+If the Quarto file still performs computation, why are we so certain it belongs in a completely different category?
+:::
+
+## Why this matters to me {.smaller}
+
+![](pch-gmail-nb.png)
+
+::: {.notes}
+This screenshot is from the first Jupyter notebook I ever wrote.
+
+It mattered because I was a nervous coder. I did not feel like a real programmer yet, and the command line felt much bigger than I was ready for.
+
+The notebook gave me a gentler surface. I could mix explanation, code, and results in one place, and that was enough to keep me moving.
+
+If I had not had that entry point, I might have stopped there. So this question is personal for me: what kinds of computational tools help people stay in the work long enough to learn?
+
+That was more than ten years ago. Quarto is not Jupyter, but it raises a related question in a much more mature ecosystem.
+:::
+
+## Quarto the executable?
+
+> What would change if we treated a Quarto document more like an executable?
+
+- Not just as a publishing format
+- Not only as a notebook after the "real" analysis
+- But as a source file that performs work and carries its own explanation
+
+::: {.notes}
+I do not want to overclaim here.
+
+I am not saying Quarto already is a plain old executable in exactly the same sense as a script. I am asking what becomes visible if we treat it that way for a moment.
+
+If useful, ask for a quick show of hands: who already uses Quarto or notebooks this way in their own work?
+:::
+
+## Why the idea is tempting
+
+- A Quarto document executes real code.
+- It can read data, transform it, and produce artifacts.
+- It can show assumptions, expectations, and results in the same place.
+- It can make the reasoning around the computation part of the computation workflow.
+
+::: {.notes}
+This is the positive case in its simplest form.
+
+Quarto can do real work. It can read data, transform data, generate outputs, and document the reasoning around that process in the same artifact.
+
+That is enough to make the question worth taking seriously.
+:::
+
+## One concrete friction point
+
+| If I run a script... | If I render Quarto... |
+| --- | --- |
+| I usually expect one main behavior. | I get computation **and** presentation together. |
+| The output might be a value, file, or log. | The output might be the document, figures, cached state, side effects, or all of them. |
+| The program boundary feels clearer. | The boundary between program and publication is blurrier. |
+
+::: {.notes}
+Here is where the analogy starts to wobble.
+
+When I run a script, I usually know what counts as the main output. With Quarto, the output is partly computational and partly presentational, and those are harder to separate cleanly.
+
+That does not kill the idea. It just tells us where the boundary gets fuzzy.
+:::
+
+## Critiques worth taking seriously
+
+- Joel Grus' "I Hate Notebooks": [slides](https://docs.google.com/presentation/d/1n2RlMdmv1p25Xy5thJUhkKGvjtV-dkAIsUXP-AL4ffI/edit?slide=id.g362da58057_0_1#slide=id.g362da58057_0_1) | [recording](https://www.youtube.com/watch?v=7jiPeIFXb6U)
+
+:::{.smaller}
+- hidden state and unclear execution order
+- weak factoring, testing, and version-control habits
+- awkward collaboration across tools and formats
+- the risk of polished storytelling without disciplined process
+:::
+
+::: {.notes}
+I do not want to set up a straw man here.
+
+These critiques are real, and Joel Grus made them memorably. Even if you think he overstates the case, the underlying concerns are important.
+
+For this talk, I only need one move: if we are going to imagine Quarto as executable, then we also have to ask whether it inherits some of the same risks people worry about in notebooks.
+:::
+
+## [Poll](https://www.menti.com/alrezgr3r14j): where does the analogy break?
+
+<div style='position: relative; padding-bottom: 56.25%; padding-top: 35px; height: 0; overflow: hidden;'><iframe sandbox='allow-popups allow-scripts allow-same-origin allow-presentation' allowfullscreen='true' allowtransparency='true' frameborder='0' height='315' src='https://www.mentimeter.com/app/presentation/alcxiapv7t1u1y1wwysiud6hhrw1a79a/embed' style='position: absolute; top: 0; left: 0; width: 100%; height: 100%;' width='420'></iframe></div>
+
+::: {.notes}
+End with the audience, not with a verdict.
+
+Ask them where the analogy breaks for them. Is it hidden state, blurred outputs, collaboration, testing, publishing, or something else?
+
+If time is tight, ask for one vote and one short reaction. The goal is to collect boundary conditions, not to settle the argument.
+:::

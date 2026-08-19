@@ -1,0 +1,10 @@
+[r]
+version = "4.6.1"
+
+[[package]]
+name = "jgd"
+version = "0.1.1"
+source = "cran"
+raw_version = "0.1.1"
+url = "https://cran.r-project.org/src/contrib/jgd_0.1.1.tar.gz"
+checksum = "md5:7a42a98bb3efbc7ed5a6c19383029852"

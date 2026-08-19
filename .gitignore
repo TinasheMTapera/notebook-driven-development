@@ -146,3 +146,8 @@ yarn-error.log
 *~
 *.swp
 *.swo
+/.uvr/library/
+/.uvr/activate*
+
+/.quarto/
+**/*.quarto_ipynb
